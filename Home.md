@@ -13,3 +13,9 @@
 * What is the meaning of the variable `inpainted`?
 
   The input data can present missing data. When processing the data, the argument `--inpainting` can be used to indicate if the retrieval had a missing input for each pixel. See [#31](https://github.com/SEE-GEO/ccic/issues/31) for further details.
+
+* Processing (executing retrievals) becomes idle after a while.
+
+  This can happen when the processing reaches the maximum available memory. The operating system can kill child processes without issuing any message. See [#30](https://github.com/SEE-GEO/ccic/issues/30#issuecomment-1470318120) for more details
+
+  
