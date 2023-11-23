@@ -18,4 +18,6 @@
 
   This can happen when the maximum available memory in the system is reached. The operating system can kill child processes without issuing any message. See [#30](https://github.com/SEE-GEO/ccic/issues/30#issuecomment-1470318120) for more details.
 
-  
+* The `process` command generates a database. The CPCIR data has two timestamps per file. To which timestamps do the statistics `tiwp_min`, `tiwp_max`, `tiwp_mean`, and `n_missing` refer to?
+
+  These statistics are computed using both timestamps, as the filename is the unit of computation.
