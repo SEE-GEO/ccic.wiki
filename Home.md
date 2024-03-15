@@ -32,3 +32,4 @@ These are notes to reproduce the processing of CCIC data in the Alvis cluster.
 * There were two main issues when processing CPCIR data:
   1. A problem when downloading or accessing the downloaded CPCIR data. The download could fail (e.g. the CPCIR server failing to deliver) or the downloaded file could be corrupted. See [#65](https://github.com/SEE-GEO/ccic/issues/65) and [#84](https://github.com/SEE-GEO/ccic/issues/84).
   2. A leak of some kind or misuse of software, with jobs not terminating until the time limit is reached, even if the code is done executed. See [#67](https://github.com/SEE-GEO/ccic/issues/67).
+* The GPU was inefficiently used. At the time of writing, `ccic` uses a lock when processing the tiles which locks the GPU usage. This lock was deactivate locally and 3 processes (`--n_processes 3`) were used to run inference, maximizing the GPU usage. See [this comment](https://github.com/SEE-GEO/ccic/issues/67#issuecomment-1883218373).
