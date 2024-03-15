@@ -24,7 +24,7 @@
 
 # Processing CCIC in the cluster
 
-These are notes to reproduce the processing of CCIC data in the Alvis cluster.
+These are notes to reproduce the processing of CCIC data in the Alvis cluster. An (edited) version of the Slurm bash script used to submit the job can be found [in this gist](https://gist.github.com/adriaat/99a5955572f3c47dd501460711be438a).
 
 * The complete processing of all CPCIR data took nearly two months.
 * There were usually 4 simultaneous jobs, i.e. 4 nodes being used. In particular, A100's nodes were used, if available.
