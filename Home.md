@@ -21,3 +21,14 @@
 * The `process` command generates a database. The CPCIR data has two timestamps per file. To which timestamps do the statistics `tiwp_min`, `tiwp_max`, `tiwp_mean`, and `n_missing` refer to?
 
   These statistics are computed using both timestamps, as the filename is the unit of computation.
+
+# Processing CCIC in the cluster
+
+These are notes to reproduce the processing of CCIC data in the Alvis cluster.
+
+* The complete processing of all CPCIR data took nearly two months.
+* There were usually 4 simultaneous jobs, i.e. 4 nodes being used. In particular, A100's nodes were used, if available.
+* During two weeks, 8 simultaneous jobs were executed.
+* There were two main issues when processing CPCIR data:
+  1. A problem when downloading or accessing the downloaded CPCIR data. The download could fail (e.g. the CPCIR server failing to deliver) or the downloaded file could be corrupted. See [#65](https://github.com/SEE-GEO/ccic/issues/65) and [#84](https://github.com/SEE-GEO/ccic/issues/84).
+  2. A leak of some kind or misuse of software, with jobs not terminating until the time limit is reached, even if the code is done executed. See [#67](https://github.com/SEE-GEO/ccic/issues/67).
